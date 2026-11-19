@@ -5,11 +5,11 @@ import { type ReactNode, useMemo, useState } from "react";
 import { GhostIcon } from "lucide-react";
 
 import { Button } from "@/components/base/button";
-import { createFilterTrigger, FilterDropdown } from "@/components/base/filter-dropdown";
+import { FilterDropdown } from "@/components/base/filter-dropdown";
 import { FlexBox } from "@/components/base/flexbox";
 import { SearchBar } from "@/components/base/search-bar";
 
-import { cn } from "@/lib/ui-utils";
+import { cn } from "@/lib/utils";
 
 import type { TIcon } from "@/types";
 
@@ -109,7 +109,6 @@ export function FilterableDataPage<TFilterableData, TSelectOption extends string
         />
 
         <FilterDropdown
-          triggerButtonComponent={createFilterTrigger(selectedOptions.length)}
           filterGroups={select.optionGroups.map((group) => ({
             key: group.groupName,
             name: group.groupName,

@@ -7,7 +7,7 @@ import { CheckIcon, ChevronDownIcon, ChevronUpIcon, CopyIcon, TextWrapIcon } fro
 import { Button } from "@/components/base/button";
 
 import { type THighlightLanguages, useHighlightedCode } from "@/lib/highlighter";
-import { cn } from "@/lib/ui-utils";
+import { cn } from "@/lib/utils";
 
 export interface ICodeBlock {
   code: string;

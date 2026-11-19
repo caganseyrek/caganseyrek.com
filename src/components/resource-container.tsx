@@ -3,7 +3,7 @@ import { Label } from "@/components/base/label";
 import { Link } from "@/components/base/link";
 import { Separator } from "@/components/base/separator";
 
-import { cn } from "@/lib/ui-utils";
+import { cn } from "@/lib/utils";
 
 import { paths } from "@/data/menu-items";
 

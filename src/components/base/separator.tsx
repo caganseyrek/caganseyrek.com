@@ -2,7 +2,7 @@ import type { ComponentProps } from "react";
 
 import { Root } from "radix-ui/separator";
 
-import { cn } from "@/lib/ui-utils";
+import { cn } from "@/lib/utils";
 
 export function Separator({
   className,

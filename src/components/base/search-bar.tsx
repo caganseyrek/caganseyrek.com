@@ -5,7 +5,7 @@ import { SearchIcon, XIcon } from "lucide-react";
 import { Button } from "@/components/base/button";
 import { FlexBox } from "@/components/base/flexbox";
 
-import { cn } from "@/lib/ui-utils";
+import { cn } from "@/lib/utils";
 
 type TInputProps = Omit<ComponentProps<"input">, "placeholder"> &
   Required<Pick<ComponentProps<"input">, "placeholder">> & { onClear: () => void };

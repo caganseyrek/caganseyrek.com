@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { Person } from "schema-dts";
+import type { Person, WithContext } from "schema-dts";
 
 export const metadata = {
   name: "Çağan Seyrek",
@@ -60,7 +60,8 @@ export const headTags: Metadata = {
   },
 } as const;
 
-export const jsonLd: Person = {
+export const jsonLdData: WithContext<Person> = {
+  "@context": "https://schema.org",
   "@type": "Person",
   name: metadata.name,
   url: `${metadata.urls.site}/`,

@@ -21,14 +21,20 @@ type TCustomPageProps = { icon: ReactNode } & (
 export function SystemPage(props: TCustomPageProps) {
   if (props.type === "loading") {
     return (
-      <FlexBox direction="column" align="center_center" className="p-lg h-80 w-192.5 gap-3 p-3.75">
+      <FlexBox
+        direction="column"
+        align="center_center"
+        className="p-lg h-80 max-w-192.5 gap-3 p-3.75">
         {props.icon}
       </FlexBox>
     );
   }
 
   return (
-    <FlexBox direction="column" align="center_center" className="p-lg h-80 w-192.5 gap-6 p-3.75">
+    <FlexBox
+      direction="column"
+      align="center_center"
+      className="p-lg h-80 max-w-192.5 gap-6 p-3.75">
       {props.icon}
 
       <FlexBox direction="column" align="top_center" className="gap-0">

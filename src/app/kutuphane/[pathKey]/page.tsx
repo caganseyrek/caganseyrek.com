@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { KutuphaneKaynakPage as Page } from "@/components/pages/kutuphane-kaynak-page";
 
-import { getResources, getResourceTitle } from "@/lib/get-resource";
+import { getResource } from "@/lib/utils";
 
 type TGenerateMetadataProps = {
   params: Promise<{ pathKey: string }>;
@@ -10,7 +10,7 @@ type TGenerateMetadataProps = {
 
 export async function generateMetadata({ params }: TGenerateMetadataProps): Promise<Metadata> {
   const { pathKey } = await params;
-  const resourceTitle = getResourceTitle(pathKey);
+  const resourceTitle = getResource.titleByPathKey(pathKey);
 
   return {
     title: resourceTitle,
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: TGenerateMetadataProps): Prom
 }
 
 export function generateStaticParams(): { pathKey: string }[] {
-  return getResources().map((resource) => ({ pathKey: resource.pathKey }));
+  return getResource.all.map((resource) => ({ pathKey: resource.pathKey }));
 }
 
 export default function KutuphaneKaynakPage() {

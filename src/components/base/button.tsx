@@ -3,7 +3,7 @@ import type { ComponentProps } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Root } from "radix-ui/slot";
 
-import { cn } from "@/lib/ui-utils";
+import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
   cn(

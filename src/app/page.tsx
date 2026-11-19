@@ -14,10 +14,13 @@ export default function Home() {
   return (
     <>
       <FlexBox align="top_left" className="gap-5 max-[575px]:flex-col max-[575px]:items-center">
-        <div className="bg-gray-1 border-gray-2 relative size-37.5 min-w-37.5 cursor-pointer rounded-md border max-[450px]:size-32.5 max-[450px]:min-w-32.5">
+        <div className="bg-gray-1 border-gray-2 relative size-37.5 min-w-37.5 cursor-pointer rounded-md border">
           <Image
+            width={150}
+            height={150}
+            loading="eager"
             src="/images/portrait_drawing.png"
-            className="size-37.5 rounded-lg select-none max-[450px]:size-32.5"
+            className="rounded-lg select-none"
             alt="My profile picture"
             title="My profile picture"
             aria-label="My profile picture"

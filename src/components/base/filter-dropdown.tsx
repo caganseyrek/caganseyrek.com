@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, type ReactNode, useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 
 import { CheckIcon, FilterIcon, FilterXIcon } from "lucide-react";
 import type { CheckedState } from "radix-ui/checkbox";
@@ -20,7 +20,7 @@ import { Button } from "@/components/base/button";
 import { FlexBox } from "@/components/base/flexbox";
 import { SearchBar } from "@/components/base/search-bar";
 
-import { cn } from "@/lib/ui-utils";
+import { cn } from "@/lib/utils";
 
 import type { TIcon } from "@/types";
 
@@ -39,7 +39,6 @@ interface IDropdownFilterGroup {
 }
 
 interface IFilterDropdownProps {
-  triggerButtonComponent: ReactNode;
   filterGroups: IDropdownFilterGroup[];
   options: {
     searchPlaceholder: string;
@@ -48,20 +47,23 @@ interface IFilterDropdownProps {
   };
 }
 
-export function FilterDropdown(props: IFilterDropdownProps) {
+export function FilterDropdown({
+  filterGroups,
+  options: { searchPlaceholder, activeFilterCount, onClearFilters },
+}: IFilterDropdownProps) {
   const [query, setQuery] = useState<string>("");
 
   const filteredGroups = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
-    if (!normalizedQuery) return props.filterGroups;
+    if (!normalizedQuery) return filterGroups;
 
-    return props.filterGroups
+    return filterGroups
       .map((group) => ({
         ...group,
         items: group.items.filter((item) => item.label.toLowerCase().includes(normalizedQuery)),
       }))
       .filter((group) => group.items.length > 0);
-  }, [props.filterGroups, query]);
+  }, [filterGroups, query]);
 
   return (
     <Root
@@ -78,20 +80,38 @@ export function FilterDropdown(props: IFilterDropdownProps) {
           "data-[state=open]:bg-gray-2 data-[state=open]:hover:bg-gray-3",
           "data-[state=open]:text-foreground-darker data-[state=open]:hover:text-foreground",
         )}>
-        {props.triggerButtonComponent}
+        <Button className="h-10 items-center">
+          <FilterIcon />{" "}
+          <span>
+            {activeFilterCount > 0 ? (
+              <>
+                <span className="font-mono!">{activeFilterCount}</span> Filtre Uygulandı
+              </>
+            ) : (
+              "Filtreler"
+            )}
+          </span>
+        </Button>
       </Trigger>
 
       <Portal>
-        <FlexBox asChild direction="column" align="top_left" className="max-h-120 w-55 gap-2">
-          <Content
-            data-slot="dropdown-menu-content"
-            sideOffset={4}
-            align="end"
-            className="border-gray-2 bg-gray-1 rounded-lg border shadow-2xl shadow-black">
-            <div className="px-2 pt-2">
+        <Content
+          data-slot="dropdown-menu-content"
+          sideOffset={4}
+          align="end"
+          className={cn(
+            "border-gray-2 bg-gray-1 z-30 min-w-55 rounded-lg border shadow-2xl shadow-black",
+            "slide-in-from-top-2 duration-100",
+            "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
+            "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
+            "max-h-(--radix-dropdown-menu-content-available-height)",
+            "w-(--radix-dropdown-menu-trigger-width)",
+          )}>
+          <FlexBox direction="column" align="top_left" className="max-h-120 gap-2">
+            <div className="w-full px-2 pt-2">
               <SearchBar
                 className="border-gray-3 rounded-sm"
-                placeholder={props.options.searchPlaceholder ?? "Filtrelerde arayın..."}
+                placeholder={searchPlaceholder ?? "Filtrelerde arayın..."}
                 onClear={() => setQuery("")}
                 value={query}
                 onChange={(event) => setQuery(String(event.currentTarget.value))}
@@ -99,7 +119,10 @@ export function FilterDropdown(props: IFilterDropdownProps) {
               />
             </div>
 
-            <FlexBox direction="column" align="top_left" className="w-full overflow-auto px-2">
+            <FlexBox
+              direction="column"
+              align="top_left"
+              className="max-h-[calc(var(--radix-dropdown-menu-content-available-height)-106px)] w-full overflow-auto px-2">
               {filteredGroups.length > 0 ? (
                 filteredGroups.map((group, index) => (
                   <Fragment key={group.key}>
@@ -154,31 +177,14 @@ export function FilterDropdown(props: IFilterDropdownProps) {
                 variant="lightButton"
                 borderRadius="smaller"
                 className="w-full justify-start"
-                disabled={props.options.activeFilterCount === 0}
-                onClick={props.options.onClearFilters}>
+                disabled={activeFilterCount === 0}
+                onClick={onClearFilters}>
                 <FilterXIcon /> Filtreleri Temizle
               </Button>
             </div>
-          </Content>
-        </FlexBox>
+          </FlexBox>
+        </Content>
       </Portal>
     </Root>
-  );
-}
-
-export function createFilterTrigger(activeFilterCount: number) {
-  return (
-    <Button className="h-10 items-center">
-      <FilterIcon />{" "}
-      <span>
-        {activeFilterCount > 0 ? (
-          <>
-            <span className="font-mono!">{activeFilterCount}</span> Filtre Uygulandı
-          </>
-        ) : (
-          "Filtreler"
-        )}
-      </span>
-    </Button>
   );
 }

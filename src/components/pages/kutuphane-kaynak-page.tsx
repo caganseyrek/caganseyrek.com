@@ -10,14 +10,13 @@ import { Link } from "@/components/base/link";
 
 import { PageTitle } from "@/components/page-title";
 
-import { getResource } from "@/lib/get-resource";
-import { cn } from "@/lib/ui-utils";
+import { cn, getResource } from "@/lib/utils";
 
 import { paths } from "@/data/menu-items";
 
 export function KutuphaneKaynakPage() {
   const { pathKey } = useParams<{ pathKey: string }>();
-  const resource = getResource(pathKey);
+  const resource = getResource.byPathKey(pathKey);
 
   if (!resource) {
     return <NotFoundPage />;

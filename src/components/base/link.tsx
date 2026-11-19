@@ -4,7 +4,7 @@ import { default as NextLink } from "next/link";
 
 import { Button, type TButtonVariants } from "@/components/base/button";
 
-import { cn } from "@/lib/ui-utils";
+import { cn } from "@/lib/utils";
 
 export type TLinkDestination =
   | {
@@ -22,12 +22,12 @@ interface ILinkProps extends Omit<ComponentProps<typeof NextLink>, "href" | "tar
 }
 
 export function Link(linkProps: ILinkProps) {
-  const { destination: options, asButton, className, ...nextLinkProps } = linkProps;
+  const { destination, asButton, className, ...nextLinkProps } = linkProps;
 
   const linkComponent = (
     <NextLink
-      href={options.type === "internal" ? options.path : options.url}
-      {...(options.type === "external" && {
+      href={destination.type === "internal" ? destination.path : destination.url}
+      {...(destination.type === "external" && {
         target: "_blank",
         rel: "noopener noreferrer nofollow",
       })}

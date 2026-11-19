@@ -23,7 +23,7 @@ import { FilterableDataPage } from "@/components/filterable-data-page";
 import { PageTitle } from "@/components/page-title";
 import { ResourceContainer } from "@/components/resource-container";
 
-import { getResources } from "@/lib/get-resource";
+import { getResource } from "@/lib/utils";
 
 import type { IResource, TResourceType, TTechStackItem } from "@/types";
 
@@ -33,7 +33,7 @@ export function KutuphanePage() {
       pageTitle={
         <PageTitle title="Kütüphane" description="Kullanışlı bulduğum kodlar ve yapılandırmalar" />
       }
-      filterableData={getResources()}
+      filterableData={getResource.all}
       notFoundMessage="Seçilen filtrelere uygun kaynak bulunamadı"
       search={{
         placeholder: "Kütüphanede ara...",

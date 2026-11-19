@@ -1,6 +1,6 @@
 import { Root } from "radix-ui/slot";
 
-import { cn } from "@/lib/ui-utils";
+import { cn } from "@/lib/utils";
 
 import type { IWrapper } from "@/types";
 
