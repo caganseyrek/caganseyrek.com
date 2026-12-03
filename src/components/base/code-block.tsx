@@ -139,7 +139,6 @@ export function CodeBlock({ code, language, options = {} }: ICodeBlock) {
         data-wrap={wrapped || undefined}
         data-numbered={useLineNumbers || undefined}
         dir="ltr"
-        tabIndex={0}
         style={{ counterReset: `line ${startingLineNumber - 1}` }}
         className={cn(
           "min-h-0 min-w-0 scrollbar-thin overflow-auto px-4 pt-3.5 pb-4 text-start font-mono leading-relaxed outline-none data-wrap:wrap-break-word data-wrap:whitespace-pre-wrap",
@@ -157,6 +156,7 @@ export function CodeBlock({ code, language, options = {} }: ICodeBlock) {
 
             return (
               <span
+                // oxlint-disable-next-line react/no-array-index-key
                 key={index}
                 data-slot="code-block-line"
                 className={cn(

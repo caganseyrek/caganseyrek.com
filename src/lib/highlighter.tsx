@@ -81,6 +81,7 @@ async function loadHighlighter(language: string) {
         lines: tokens.map((line) =>
           line.map((token, index) => (
             <span
+              // oxlint-disable-next-line react/no-array-index-key
               key={index}
               style={token.htmlStyle as React.CSSProperties}
               className="text-(--shiki-dark)">

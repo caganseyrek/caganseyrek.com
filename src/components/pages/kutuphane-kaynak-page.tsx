@@ -84,8 +84,9 @@ export function KutuphaneKaynakPage() {
           "[&_.table-wrapper]:w-full",
           "[&_.table-wrapper]:min-w-0",
           "[&_.table-wrapper]:overflow-x-auto",
-          "[&_.table-wrapper_table]:w-max",
-          "[&_.table-wrapper_table]:min-w-full",
+          "[&_.table-wrapper_table]:max-[800px]:w-max",
+          "[&_.table-wrapper_table]:max-[800px]:max-w-200",
+          "[&_.table-wrapper_table]:max-[800px]:min-w-full",
 
           "[&_thead_tr_th]:p-2",
           "[&_thead_tr_th]:border-b",

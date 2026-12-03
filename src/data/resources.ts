@@ -1,6 +1,7 @@
 import { CssKitiPage } from "@/components/resources/css-kiti";
 import { IcindekilerOlusturucuPage } from "@/components/resources/icindekiler-olusturucu";
 import { PrettierYapilandirmasiPage } from "@/components/resources/prettier-yapilandirmasi";
+import { ValidasyonYardimcisiPage } from "@/components/resources/validasyon-yardimcisi";
 
 import type { IResource } from "@/types";
 
@@ -13,6 +14,14 @@ export const resources: IResource[] = [
     type: "Arayüz Bileşeni",
     stack: ["CSS"],
     pageContent: CssKitiPage,
+  },
+  {
+    title: "Validasyon Yardımcısı",
+    description: "Farklı veri türleri için hazır Zod doğrulama şemaları oluşturan yardımcı sınıf",
+    pathKey: "validasyon-yardimcisi",
+    type: "Yardımcı Kod",
+    stack: ["TypeScript"],
+    pageContent: ValidasyonYardimcisiPage,
   },
   {
     title: "İçindekiler Oluşturucu",
