@@ -31,19 +31,19 @@ export const projects: IProject[] = [
     ],
   },
   {
-    key: "izmir-atlasi",
-    title: "İzmir Atlası",
+    key: "atlas",
+    title: "Atlas",
     description: "İzmir'deki önemli, tarihi ve kültürel yerleri gösteren interaktif harita",
     isHighlighted: true,
     stack: ["TypeScript", "Vite.js", "Node.js", "TailwindCSS"],
     links: [
       {
-        key: "izmir-atlasi-repository",
+        key: "atlas-repository",
         type: "repository",
-        url: "https://github.com/caganseyrek/izmir-atlasi",
+        url: "https://github.com/caganseyrek/atlas",
       },
       {
-        key: "izmir-atlasi-website",
+        key: "atlas-website",
         type: "website",
         url: "https://atlas.caganseyrek.com/",
       },
