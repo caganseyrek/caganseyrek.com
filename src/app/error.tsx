@@ -13,7 +13,7 @@ export default function ErrorPage() {
   return (
     <SystemPage
       type="error"
-      icon={<Puzzle className="text-foreground h-9.5 w-8.5" />}
+      icon={<Puzzle />}
       content={{
         title: "Hmmm...",
         description: "Bir hata olmuş gibi görünüyor. Çok üzgünüm.",

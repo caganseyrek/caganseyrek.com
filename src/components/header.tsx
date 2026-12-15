@@ -1,88 +1,132 @@
 "use client";
 
-import Image from "next/image";
+import { useEffect, useState } from "react";
+
+import { cn } from "cn";
+import { MenuIcon, XIcon } from "lucide-react";
+import { default as Image } from "next/image";
 import { usePathname } from "next/navigation";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "radix-ui/collapsible";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
-import { FlexBox } from "@/components/base/flexbox";
-import { Link } from "@/components/base/link";
-import { Separator } from "@/components/base/separator";
+import { Button } from "@/components/ui/button";
+import { FlexBox } from "@/components/ui/flexbox";
+import { Separator } from "@/components/ui/separator";
 
-import { MobileMenu } from "@/components/mobile-menu";
+import { HeaderMenuItems } from "@/components/header-menu-items";
+import { Link } from "@/components/link";
 
-import { cn, isCurrentPath } from "@/lib/utils";
-
-import { menuItems, paths } from "@/data/menu-items";
+import { paths } from "@/data/menu";
 import { metadata } from "@/data/metadata";
 
 export function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
   const pathname = usePathname();
+
+  useEffect(() => {
+    function handleScroll() {
+      setScrolled(window.scrollY > 10);
+    }
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect
+    setMenuOpen(false);
+  }, [pathname]);
 
   return (
     <FlexBox
-      asChild
-      align="center_left"
-      overrides="space-between"
+      as="child"
+      align="top_center"
+      direction="column"
       className={cn(
-        "bg-gray-1 border-gray-2 border-t-none sticky top-0 z-40 mx-auto w-200 min-w-80 rounded-b-lg border-x border-b shadow-lg",
-        "max-[800px]:w-full max-[800px]:rounded-none max-[800px]:border-0 max-[800px]:border-b",
+        "bg-background sticky top-0 z-40 gap-0 border-b transition-shadow ease-in-out",
+        scrolled ? "shadow-lg" : "",
       )}>
-      <header>
-        <Link
-          destination={{ type: "internal", path: paths.anasayfa }}
-          className="w-fit shrink-0 rounded-bl-lg px-4 py-3.5 max-[800px]:rounded-none">
-          <Image
-            width={34}
-            height={34}
-            loading="eager"
-            src="/images/logo.svg"
-            className="h-auto w-auto shrink-0"
-            alt="Logo"
-            title="Logo"
-            aria-label="Logo"
-          />
-        </Link>
+      <Collapsible open={menuOpen} onOpenChange={setMenuOpen}>
+        <FlexBox as="header" align="middle_left" className="max-w-222 justify-between p-4">
+          <Link
+            destination={{ type: "internal", path: paths.homepage }}
+            className="text-foreground w-fit shrink-0 gap-3.5">
+            <Image
+              width={32}
+              height={32}
+              loading="eager"
+              src="/images/logo.svg"
+              className="size-8 shrink-0"
+              alt="Logo"
+              title="Logo"
+              aria-label="Logo"
+            />
+            <span className="font-[Domine] text-[22px] font-medium tracking-tight">
+              Çağan Seyrek
+            </span>
+          </Link>
 
-        <FlexBox className="w-fit gap-3 p-3" align="center_right">
-          <FlexBox asChild className="max-[650px]:hidden">
-            <nav>
-              {menuItems.map((item) => (
-                <Link
-                  key={item.key}
-                  destination={{ type: "internal", path: item.path }}
-                  asButton={{
-                    variant: isCurrentPath(pathname, item.path) ? "lightestButton" : "lightButton",
-                    borderRadius: "smaller",
-                  }}>
-                  <item.icon /> <span>{item.label}</span>
-                </Link>
-              ))}
-            </nav>
+          <CollapsibleTrigger asChild className="hidden gap-3 max-[768px]:inline-flex">
+            <Button size="icon" aria-label="Menü">
+              {menuOpen ? <XIcon /> : <MenuIcon />}
+            </Button>
+          </CollapsibleTrigger>
+
+          <FlexBox
+            as="nav"
+            align="middle_right"
+            className="w-fit gap-4.5 text-[0.9rem] max-[768px]:hidden">
+            <HeaderMenuItems pathname={pathname} />
+
+            <Separator orientation="vertical" className="h-4.5 w-px" />
+
+            <FlexBox align="middle_right" className="w-fit gap-4.5">
+              <Link destination={{ type: "external", url: metadata.urls.github }}>
+                <FaGithub className="size-4.5!" /> <span className="sr-only">GitHub</span>
+              </Link>
+
+              <Link destination={{ type: "external", url: metadata.urls.linkedin }}>
+                <FaLinkedin className="size-4.5!" /> <span className="sr-only">LinkedIn</span>
+              </Link>
+            </FlexBox>
           </FlexBox>
+        </FlexBox>
 
-          <Separator orientation="vertical" className="block h-6 w-px max-[650px]:hidden" />
+        <CollapsibleContent
+          className={cn(
+            "hidden max-[768px]:block",
+            "w-full overflow-hidden",
+            "data-[state=closed]:animate-collapsible-up",
+            "data-[state=open]:animate-collapsible-down",
+          )}>
+          <FlexBox className="bg-background border-t p-3" as="nav" direction="column">
+            <HeaderMenuItems
+              pathname={pathname}
+              linkProps={{
+                asButton: { variant: "ghost" },
+                className: "w-full justify-start",
+              }}
+            />
 
-          <FlexBox>
+            <Separator decorative />
+
             <Link
               destination={{ type: "external", url: metadata.urls.github }}
-              asButton={{ variant: "lightButton", borderRadius: "smaller", size: "icon" }}>
-              <FaGithub /> <span className="sr-only">GitHub</span>
+              asButton={{ variant: "ghost" }}
+              className="w-full justify-start">
+              <FaGithub className="size-4.5!" /> GitHub Profilim
             </Link>
 
             <Link
               destination={{ type: "external", url: metadata.urls.linkedin }}
-              asButton={{ variant: "lightButton", borderRadius: "smaller", size: "icon" }}>
-              <FaLinkedin /> <span className="sr-only">LinkedIn</span>
+              asButton={{ variant: "ghost" }}
+              className="w-full justify-start">
+              <FaLinkedin className="size-4.5!" /> LinkedIn Profilim
             </Link>
           </FlexBox>
-
-          <Separator orientation="vertical" className="hidden h-6 w-px max-[650px]:block" />
-
-          <nav className="hidden max-[650px]:block">
-            <MobileMenu currentPathname={pathname} />
-          </nav>
-        </FlexBox>
-      </header>
+        </CollapsibleContent>
+      </Collapsible>
     </FlexBox>
   );
 }

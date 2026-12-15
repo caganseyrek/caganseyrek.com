@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
 
-import { FlexBox } from "@/components/base/flexbox";
-import { Link } from "@/components/base/link";
+import { FlexBox } from "@/components/ui/flexbox";
 
-import { paths } from "@/data/menu-items";
+import { Link } from "@/components/link";
 
-type TCustomPageProps = { icon: ReactNode } & (
+import { paths } from "@/data/menu";
+
+type TSystemPageProps = { icon: ReactNode } & (
   | {
       type: "error" | "not_found";
       content: {
@@ -18,13 +19,13 @@ type TCustomPageProps = { icon: ReactNode } & (
     }
 );
 
-export function SystemPage(props: TCustomPageProps) {
+export function SystemPage(props: TSystemPageProps) {
   if (props.type === "loading") {
     return (
       <FlexBox
         direction="column"
-        align="center_center"
-        className="p-lg h-80 max-w-192.5 gap-3 p-3.75">
+        align="middle_center"
+        className="p-lg h-80 max-w-192.5 gap-3 p-3.75 [&_svg]:size-6!">
         {props.icon}
       </FlexBox>
     );
@@ -33,8 +34,8 @@ export function SystemPage(props: TCustomPageProps) {
   return (
     <FlexBox
       direction="column"
-      align="center_center"
-      className="p-lg h-80 max-w-192.5 gap-6 p-3.75">
+      align="middle_center"
+      className="p-lg [&_svg]:text-foreground h-80 max-w-192.5 gap-6 p-3.75 [&_svg]:size-8!">
       {props.icon}
 
       <FlexBox direction="column" align="top_center" className="gap-0">
@@ -42,7 +43,7 @@ export function SystemPage(props: TCustomPageProps) {
         <span className="text-foreground-muted">{props.content.description}</span>
       </FlexBox>
 
-      <Link asButton destination={{ type: "internal", path: paths.anasayfa }}>
+      <Link destination={{ type: "internal", path: paths.homepage }} asButton>
         Ana sayfaya dön
       </Link>
     </FlexBox>

@@ -1,0 +1,71 @@
+import { code, codeMeta, exampleColor, exampleTypography } from "@/contents/library/css-kiti";
+
+export const meta = codeMeta;
+
+import { CodeBlock } from "@/components/content/code-block";
+
+<CodeBlock
+  language="css"
+  options={{
+    header: {
+      title: "kit.css",
+    },
+    expandable: true,
+    initialWrapped: true,
+  }}
+  code={code}
+/>
+
+## Genel Bakış
+
+Bu CSS kiti, projelerinizde tutarlı bir tasarım dili oluşturmanızı ve temel HTML elementlerini kolayca stillendirmenizi sağlar. Kitin yapısının değişkenler üzerine kurulu olmasından dolayı istenildiği şekilde özelleştirilmesi mümkündür. Ayrıca kolayca kullanılabilen açık ve koyu tema desteği sunar.
+
+Herhangi bir CSS framework'üne bağımlı olmayan bu kit; tipografi, tablolar, formlar, butonlar ve kutu (container) elementleri gibi sık kullanılan alanları kapsar.
+
+### Yazı Tipleri
+
+Kit, varsayılan olarak sans-serif yazı tipi için `Inter`, serif yazı tipi için `PT Serif` ve monospace yazı tipi için `JetBrains Mono` kullanır. Bu yazı tipleri Google Fonts üzerinden import edilir.
+
+Farklı yazı tipleri kullanmak isterseniz, kitin en üstünde bulunan import satırını ve ilgili CSS değişkenlerini değiştirerek yazı tiplerini kolayca özelleştirebilirsiniz:
+
+<CodeBlock
+  language="css"
+  options={{
+    highlightLines: [
+      { start: 0, end: 0 },
+      { start: 4, end: 6 },
+    ],
+    expandable: false,
+    initialWrapped: true,
+  }}
+  code={exampleTypography}
+/>
+
+### Açık ve Koyu Tema
+
+Her tema, elementlerde kullanılan renk değişkenlerini kendi sınıfının altında tanımlamaktadır. Böylece elementlerin stillerini tekrar yazmaya gerek kalmadan yalnızca ilgili değişkenlerin değerleri değiştirilerek temalar arasında geçiş yapılabilir.
+
+Tema geçişi için, body elementine eklenen `dark` ve `light` sınıfları kullanılır. Sadece bu sınıfın değiştirilmesi, temalar arası geçiş için yeterlidir.
+
+Buna ek olarak her iki tema da `color-scheme` özelliğini kullanır. Bu özellik, tarayıcının form kontrolleri gibi bazı arayüz elementlerini ilgili temaya uygun şekilde (koyu veya açık olarak) görüntülemesine yardımcı olur.
+
+<CodeBlock
+  language="css"
+  options={{
+    highlightLines: [
+      { start: 1, end: 1 },
+      { start: 5, end: 5 },
+    ],
+    expandable: false,
+    initialWrapped: true,
+  }}
+  code={exampleColor}
+/>
+
+### Ana Renk Paleti
+
+Her iki temada da 17 adet gri tonundan oluşan temel bir renk paleti bulunur. Bu tonlar metinlerden arka planlara, kenarlıklardan form elementlerine kadar farklı alanlarda kullanılmaktadır.
+
+Açık temanın gri tonları beyaza yakın açık renklerden başlayarak koyu griye kadar uzanır. Koyu temada ise palet biraz daha koyu gri tonlarından başlar ve çok daha koyu, siyaha yakın tonlara kadar ilerler.
+
+Bunların yanında tipografi, tablolar, formlar, butonlar ve kutu elementleri için ayrı renk değişkenleri de bulunmaktadır. Bu renkler; metin, arka plan, kenarlık, hover, focus ve active gibi farklı durumları kapsamaktadır.

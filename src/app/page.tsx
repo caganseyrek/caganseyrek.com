@@ -1,76 +1,106 @@
-import { ExternalLink } from "lucide-react";
-import Image from "next/image";
+import { cn } from "cn";
+import { ExternalLink, GlobeIcon } from "lucide-react";
+import { default as Image } from "next/image";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { SiGithub } from "react-icons/si";
 
-import { FlexBox } from "@/components/base/flexbox";
-import { Link } from "@/components/base/link";
-import { Separator } from "@/components/base/separator";
+import { FlexBox } from "@/components/ui/flexbox";
+import { Separator } from "@/components/ui/separator";
 
-import { ProjectContainer } from "@/components/project-container";
+import { DisplayContainer } from "@/components/pages/partials/display-container";
 
-import { paths } from "@/data/menu-items";
+import { Link } from "@/components/link";
+
+import { paths } from "@/data/menu";
+import { metadata } from "@/data/metadata";
 import { projects } from "@/data/projects";
 
-export default function Home() {
+export default function HomePage() {
   return (
     <>
-      <FlexBox align="top_left" className="gap-5 max-[575px]:flex-col max-[575px]:items-center">
-        <div className="bg-gray-1 border-gray-2 relative size-37.5 min-w-37.5 cursor-pointer rounded-md border">
+      <FlexBox
+        align="middle_left"
+        className="h-65 gap-6 max-[650px]:h-auto max-[650px]:flex-col-reverse">
+        <FlexBox direction="column" align="middle_left" className="gap-3 max-[650px]:items-center">
+          <h1 className="text-foreground w-full text-3xl font-semibold tracking-tight max-[650px]:text-center">
+            Selam, Ben Çağan!
+          </h1>
+
+          <div className="max-[650px]:text-center">
+            <p className="max-[450px]:mb-2">
+              Bilgisayar mühendisi ve full-stack yazılım geliştiricisiyim.
+            </p>
+            <p>
+              Ölçeklenebilir yazılım sistemleri geliştiriyor ve açık kaynak projeler üretiyorum.
+            </p>
+          </div>
+
+          <FlexBox align="middle_right" className="mt-1.5 w-fit max-[650px]:justify-center">
+            <Link destination={{ type: "external", url: metadata.urls.github }} asButton>
+              <FaGithub className="size-4.5!" /> GitHub
+            </Link>
+
+            <Link destination={{ type: "external", url: metadata.urls.linkedin }} asButton>
+              <FaLinkedin className="size-4.5!" /> LinkedIn
+            </Link>
+          </FlexBox>
+        </FlexBox>
+
+        <div
+          className={cn(
+            "bg-container size-37.5 min-w-37.5 rounded-xl border select-none",
+            "max-[400px]:size-32.5 max-[400px]:min-w-32.5",
+          )}
+          draggable={false}>
           <Image
             width={150}
             height={150}
             loading="eager"
             src="/images/portrait_drawing.png"
-            className="rounded-lg select-none"
-            alt="My profile picture"
-            title="My profile picture"
-            aria-label="My profile picture"
+            alt="Profil Fotoğrafım"
+            title="Profil Fotoğrafım"
+            aria-label="Profil Fotoğrafım"
+            draggable={false}
             style={{
               filter:
                 "drop-shadow(0 0 0 white) drop-shadow(1.5px 0 0 white) drop-shadow(-1.5px 0 0 white) drop-shadow(0 1.5px 0 white) drop-shadow(0 -2px 0 white)",
             }}
           />
         </div>
-
-        <FlexBox
-          direction="column"
-          align="top_left"
-          className="gap-2.5 max-[575px]:items-center max-[575px]:text-center">
-          <h1 className="text-foreground w-full text-2xl font-semibold tracking-tight">
-            Selam, Ben Çağan!
-          </h1>
-          <p>Bilgisayar mühendisi ve full-stack yazılım geliştiricisiyim.</p>
-          <p>
-            Ölçeklenebilir yazılım sistemleri geliştiriyor ve açık kaynak projeler üretiyorum. Yeni
-            teknolojileri takip ederek ve farklı yazılım mimarisi yaklaşımlarını deneyerek kendimi
-            sürekli geliştirmeye önem veriyorum.
-          </p>
-          <p>Yazılımın dışında tarihe, haritalara ve Formula 1&apos;e büyük ilgi duyuyorum.</p>
-        </FlexBox>
       </FlexBox>
 
       <Separator decorative className="block" />
 
       <FlexBox align="top_left" className="flex-wrap gap-3">
-        <FlexBox
-          overrides="space-between"
-          className="gap-2 max-[450px]:flex-col max-[450px]:items-center">
-          <span className="text-foreground-muted text-foreground tracking-tigh w-full text-lg font-medium max-[450px]:text-center">
+        <FlexBox className="space-between gap-2">
+          <span className="text-foreground w-full text-lg font-medium tracking-tight">
             Öne Çıkan Projeler
           </span>
 
           <Link
-            destination={{ type: "internal", path: paths.projeler }}
+            destination={{ type: "internal", path: paths.projects }}
             asButton={{ variant: "ghost" }}
-            className="max-[450px]:w-full">
-            Tüm Projeleri Gör <ExternalLink className="size-4 shrink-0" />
+            className="max-[375px]:size-9">
+            <span className="max-[375px]:sr-only">Tüm Projeleri Gör</span>
+            <ExternalLink className="size-4 shrink-0" />
           </Link>
         </FlexBox>
 
-        <div className="grid w-full flex-1 grid-cols-3 grid-rows-1 gap-1.5 max-[620px]:grid-cols-1">
+        <div className="grid w-full flex-1 grid-cols-3 grid-rows-1 gap-3 max-[650px]:grid-cols-1">
           {projects
             .filter((project) => project.isHighlighted)
             .map((project) => (
-              <ProjectContainer key={project.key} project={project} forHomepage />
+              <DisplayContainer
+                key={project.key}
+                title={project.title}
+                description={project.description}
+                links={project.links.map((link) => ({
+                  key: link.key,
+                  icon: link.type === "repository" ? SiGithub : GlobeIcon,
+                  label: link.type === "repository" ? "Kaynak" : "Website",
+                  destination: { type: "external", url: link.url },
+                }))}
+              />
             ))}
         </div>
       </FlexBox>

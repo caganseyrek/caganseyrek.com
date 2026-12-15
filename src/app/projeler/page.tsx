@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 
-import { ProjelerPage as Page } from "@/components/pages/projeler-page";
+import { ProjectsClient } from "@/components/pages/projects-client";
 
 export const metadata: Metadata = {
   title: "Projeler",
 };
 
-export default function ProjelerPage() {
-  return <Page />;
+export default function ProjectsPage() {
+  return <ProjectsClient />;
 }

@@ -1,22 +1,26 @@
-import {
-  // BlocksIcon,
-  DatabaseZapIcon,
-  // FeatherIcon,
-  HardHatIcon,
-  LinkIcon,
-  MapPinIcon,
-  PlaneIcon,
-  UserCircleIcon,
-} from "lucide-react";
+import type { TTechStack } from "@/types";
 
-import type { IProject } from "@/types";
+export interface IProject {
+  key: string;
+  title: string;
+  description: string;
+  isHighlighted: boolean;
+  stack: TTechStack[];
+  links:
+    | [
+        { key: string; type: "repository"; url: string },
+        { key: string; type: "website"; url: string },
+      ]
+    | [{ key: string; type: "repository"; url: string }]
+    | [{ key: string; type: "website"; url: string }];
+}
 
 export const projects: IProject[] = [
   {
     key: "uzunmuhendislikproje",
-    icon: HardHatIcon,
     title: "Uzun Mühendislik",
     description: "Uzun Mühendislik & Proje Tasarım şirketi internet sitesi",
+    isHighlighted: true,
     stack: ["TypeScript", "Next.js", "TailwindCSS"],
     links: [
       {
@@ -25,13 +29,12 @@ export const projects: IProject[] = [
         url: "https://uzunmuhendislikproje.com/",
       },
     ],
-    isHighlighted: true,
   },
   {
     key: "izmir-atlasi",
-    icon: MapPinIcon,
     title: "İzmir Atlası",
     description: "İzmir'deki önemli, tarihi ve kültürel yerleri gösteren interaktif harita",
+    isHighlighted: true,
     stack: ["TypeScript", "Vite.js", "Node.js", "TailwindCSS"],
     links: [
       {
@@ -45,13 +48,12 @@ export const projects: IProject[] = [
         url: "https://atlas.caganseyrek.com/",
       },
     ],
-    isHighlighted: true,
   },
   {
     key: "johnson",
-    icon: DatabaseZapIcon,
     title: "Johnson",
     description: "Sunucu grubu yönetimi için discovery ve proxy servisi",
+    isHighlighted: true,
     stack: ["C#", ".NET Core", "RabbitMQ", "Redis"],
     links: [
       {
@@ -60,13 +62,12 @@ export const projects: IProject[] = [
         url: "https://github.com/caganseyrek/Johnson",
       },
     ],
-    isHighlighted: true,
   },
   {
     key: "flightcoordinator",
-    icon: PlaneIcon,
     title: "FlightCoordinator",
     description: "Mezuniyet projesi olarak geliştirilen otomatik uçuş yönetim uygulaması",
+    isHighlighted: false,
     stack: ["TypeScript", "Java", "Next.js", "SpringBoot"],
     links: [
       {
@@ -75,43 +76,12 @@ export const projects: IProject[] = [
         url: "https://github.com/FlightCoordinator/FlightCoordinator",
       },
     ],
-    isHighlighted: false,
   },
-  // {
-  //   key: "featherstack",
-  //   icon: FeatherIcon,
-  //   title: "FeatherStack",
-  //   description: "",
-  //   stack: ["Next.js", "Node.js"],
-  //   links: [
-  //     {
-  //       key: "featherstack-repository",
-  //       type: "repository",
-  //       url: "https://github.com/caganseyrek/featherstack",
-  //     },
-  //   ],
-  //   isHighlighted: false,
-  // },
-  // {
-  //   key: "scaffolder",
-  //   icon: BlocksIcon,
-  //   title: "Scaffolder",
-  //   description: "Önceden tanımlanmış yapılandırmalarla hızlı proje kurulumu sağlayan CLI aracı",
-  //   stack: ["Next.js", "Vite.js", "Fastify", "Node.js"],
-  //   links: [
-  //     {
-  //       key: "scaffolder-repository",
-  //       type: "repository",
-  //       url: "https://github.com/caganseyrek/scaffolder",
-  //     },
-  //   ],
-  //   isHighlighted: false,
-  // },
   {
     key: "caganseyrek.com",
-    icon: UserCircleIcon,
     title: "caganseyrek.com",
     description: "Kişisel web sitemin kaynak kodları (şu an bulunduğumuz yer)",
+    isHighlighted: false,
     stack: ["TypeScript", "Next.js"],
     links: [
       {
@@ -120,13 +90,12 @@ export const projects: IProject[] = [
         url: "https://github.com/caganseyrek/caganseyrek.com",
       },
     ],
-    isHighlighted: false,
   },
   {
     key: "easy-requester",
-    icon: LinkIcon,
     title: "EasyRequester",
     description: "Hafif ve modüler bir HTTP istemci kütüphanesi",
+    isHighlighted: false,
     stack: ["TypeScript", "Node.js"],
     links: [
       {
@@ -135,6 +104,5 @@ export const projects: IProject[] = [
         url: "https://github.com/caganseyrek/easy-requester",
       },
     ],
-    isHighlighted: false,
   },
 ];

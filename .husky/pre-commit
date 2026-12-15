@@ -1,2 +1,2 @@
-pnpm format:write
+pnpm format
 pnpm lint

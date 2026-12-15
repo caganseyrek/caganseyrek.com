@@ -1,23 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-:root {
-  --foreground: #fafafa;
-  --foreground-darker: #bebebe;
-
-  --gray-0: 0, 0%, 10%;
-  --gray-1: 0, 0%, 15%;
-  --gray-2: 0, 0%, 20%;
-  --gray-3: 0, 0%, 25%;
-  --gray-4: 0, 0%, 30%;
-  --gray-5: 0, 0%, 35%;
-
-  /* --primary: #fb923c; */
-  /* --primary-hover: #fed6a9; */
-
-  --radius: 0.625rem;
-}
-
 @theme {
   --font-*: initial;
   --font-sans:
@@ -27,30 +10,58 @@
     "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
     "Courier New", monospace;
 
-  --color-foreground: var(--foreground);
-  --color-foreground-darker: var(--foreground-darker);
+  --color-foreground: #fbfbfb;
+  --color-foreground-darker: #c9c9cd;
 
-  --color-gray-0: hsl(var(--gray-0));
-  --color-gray-1: hsl(var(--gray-1));
-  --color-gray-2: hsl(var(--gray-2));
-  --color-gray-3: hsl(var(--gray-3));
-  --color-gray-4: hsl(var(--gray-4));
-  --color-gray-5: hsl(var(--gray-5));
+  --color-primary: #e59500;
+  --color-primary-lighter: #ffbf47;
 
-  /* --color-primary: var(--primary); */
-  /* --color-primary-hover: var(--primary-hover); */
+  --color-background: #1c1c21;
+  --color-border: #39393d;
+  --color-border-hover: #464649;
+  --color-container: #27272b;
+  --color-container-hover: #303034;
 
-  --radius-xl: calc(var(--radius) + 2px);
-  --radius-lg: var(--radius);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-xs: calc(var(--radius) - 6px);
+  --color-inline-code: #303034;
+
+  --color-codeblock-button-bg: #303034;
+  --color-codeblock-button-toggled-bg: #353539;
+
+  @keyframes slideDown {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-collapsible-content-height);
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      height: var(--radix-collapsible-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+
+  --animate-collapsible-up: slideUp 200ms ease-out;
+  --animate-collapsible-down: slideDown 200ms ease-out;
 }
 
 * {
-  @apply scroll-smooth outline-0;
+  @apply border-border scroll-smooth duration-100;
+}
+svg {
+  @apply pointer-events-none size-4 shrink-0;
 }
 body,
 html {
   scrollbar-gutter: stable both-edges;
+}
+html {
+  @apply m-0 p-0;
+}
+body {
+  @apply text-foreground-darker bg-background m-0 w-dvw min-w-87.5 scroll-smooth font-sans text-[0.925rem] leading-[1.6];
 }

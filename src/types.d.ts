@@ -3,9 +3,18 @@ import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import type { IconType } from "react-icons";
 
+// Globals
+
 export type TIcon = LucideIcon | IconType;
 
-export type TTechStackItem =
+export interface IWrapper {
+  children?: ReactNode;
+  className?: string;
+}
+
+// Values
+
+export type TTechStack =
   | "TypeScript"
   | "JavaScript"
   | "Java"
@@ -14,6 +23,7 @@ export type TTechStackItem =
   | "React.js"
   | "Next.js"
   | "Vite.js"
+  | "Nest.js"
   | "Fastify"
   | "Express.js"
   | "Electron.js"
@@ -21,37 +31,39 @@ export type TTechStackItem =
   | ".NET Core"
   | "RabbitMQ"
   | "Redis"
+  | "pnpm"
   | "TailwindCSS"
-  | "CSS";
+  | "CSS"
+  | "PostgreSQL"
+  | "SQL Server";
 
-export type TResourceType = "Arayüz Bileşeni" | "Yardımcı Kod" | "Yapılandırma";
+export type TCodeType = "Arayüz Bileşeni" | "Yardımcı Kod" | "Yapılandırma";
 
-export interface IWrapper {
-  children?: ReactNode;
-  className?: string;
-}
+// Resources (Articles and Codes)
 
-export interface IProject {
-  key: string;
-  icon: TIcon;
+export interface IArticleMeta {
   title: string;
   description: string;
-  stack: TTechStackItem[];
-  links:
-    | [
-        { key: string; type: "repository"; url: string },
-        { key: string; type: "website"; url: string },
-      ]
-    | [{ key: string; type: "repository"; url: string }]
-    | [{ key: string; type: "website"; url: string }];
-  isHighlighted: boolean;
+  lastUpdatedAt: Date;
+  publishedAt: Date;
+  author: {
+    fullName: string;
+    profilePicture: string;
+  };
 }
 
-export interface IResource {
+export interface ICodeMeta {
   title: string;
   description: string;
-  pathKey: string;
-  type: TResourceType;
-  stack: TTechStackItem[];
-  pageContent: () => ReactNode;
+  lastUpdatedAt: Date;
+  type: TCodeType;
+  stack: TTechStack[];
+}
+
+export interface IListedArticle extends IArticleMeta {
+  slug: string;
+}
+
+export interface IListedCode extends ICodeMeta {
+  slug: string;
 }
