@@ -11,7 +11,6 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  allowedDevOrigins: ["172.18.22.244"],
 };
 
 const withMDX = createMDX({
