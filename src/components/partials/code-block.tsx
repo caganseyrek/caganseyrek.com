@@ -9,25 +9,12 @@ import { Button } from "@/components/ui/button";
 
 import { type THighlightLanguages, useHighlighter } from "@/lib/highlighter";
 
+import type { TCodeBlockOptions } from "@/schema/code-block-props";
+
 export interface ICodeBlockProps {
   code: string;
   language: THighlightLanguages;
-  options?: {
-    header?: {
-      title: string;
-      useCopyButton?: boolean;
-      useWrapButton?: boolean;
-    };
-    useLineNumbers?: boolean;
-    startingLineNumber?: number;
-    expandable?: boolean;
-    highlightLines?: {
-      start: number;
-      end: number;
-    }[];
-    initialExpanded?: boolean;
-    initialWrapped?: boolean;
-  };
+  options?: TCodeBlockOptions;
 }
 
 export function CodeBlock({ code, language, options = {} }: ICodeBlockProps) {

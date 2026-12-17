@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
 
+import { loadCodeList } from "@/lib/loader";
+
 import { paths } from "@/data/menu";
 import { metadata } from "@/data/metadata";
-
-import { loadCodeList } from "@/utils/loader";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const mappedPaths: MetadataRoute.Sitemap = Object.values(paths).map((path) => ({

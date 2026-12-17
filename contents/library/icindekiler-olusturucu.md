@@ -1,15 +1,15 @@
-import type { ICodeMeta } from "@/types";
+---
+title: İçindekiler Oluşturucu
+description: Markdown başlıklarını hiyerarşik bir İçindekiler (Table of Contents) ağacına dönüştüren araç
+type: Yardımcı Kod
+stack:
+  - TypeScript
+  - Node.js
+lastUpdatedAt: 2026-17-12
+---
 
-export const codeMeta: ICodeMeta = {
-  title: "İçindekiler Oluşturucu",
-  description:
-    "Markdown başlıklarını hiyerarşik bir İçindekiler (Table of Contents) ağacına dönüştüren araç",
-  type: "Yardımcı Kod",
-  stack: ["TypeScript", "Node.js"],
-  lastUpdatedAt: new Date("14-12-2026"),
-};
-
-export const code: string = `interface Heading {
+```typescript {header:{title:"toc-generator.ts"},expandable:true}
+interface Heading {
   level: number;
   text: string;
 }
@@ -30,7 +30,7 @@ export type TTableOfContents = HeadingNode[];
  * @returns \`TTableOfContents\` Table of contents tree built by the generator.
  */
 export function generateToc(mdContent: string): TTableOfContents {
-  const contentLines: string[] = mdContent.split("\n");
+  const contentLines: string[] = mdContent.split("\\n");
 
   const parsedHeadings: Heading[] = [];
   for (const heading of contentLines) {
@@ -66,9 +66,23 @@ export function generateToc(mdContent: string): TTableOfContents {
   }
 
   return generatedNodes;
-}`;
+}
+```
 
-export const exampleMdContent: string = `# The Perfect Homemade Pizza
+## Genel Bakış
+
+Bu yardımcı araç, Markdown içeriklerindeki başlıkları algılayarak hiyerarşik bir içindekiler ağacı oluşturur. İçerikteki tüm başlıkları otomatik olarak algılar ve üst-alt başlık ilişkilerini koruyan yapılandırılmış bir çıktı sunar. Bu çıktıyı arayüzde dinamik bir içindekiler bölümü oluşturmak için kullanabilirsiniz.
+
+:::callout
+İçindekiler tablosu oluşturmak için yüklenen içerik **Markdown (.md)** formatında olmalıdır.
+:::
+
+### Kullanımı
+
+Örnek olarak aşağıdaki pizza tarifi yazısını kullanabiliriz:
+
+```markdown {header:{title:"pizza-recipe.md",useCopyButton:false},expandable:true,initialWrapped:true}
+# The Perfect Homemade Pizza
 
 Pizza is one of the most popular dishes around the world. Although ordering from a restaurant is convenient, making pizza at home can be a fun and rewarding experience. With fresh ingredients and a little patience, you can prepare a delicious pizza with a crispy crust and perfectly melted cheese.
 
@@ -152,16 +166,25 @@ If you have leftover pizza, allow it to cool completely before storing it in an 
 
 To reheat pizza, place the slices in a skillet over medium-low heat. Cover the pan for a few minutes to help the cheese melt while keeping the crust crispy.
 
-You can also use an oven preheated to 180°C. Avoid using the microwave if you want to preserve the original crust texture, as it tends to make the base soft.`;
+You can also use an oven preheated to 180°C. Avoid using the microwave if you want to preserve the original crust texture, as it tends to make the base soft.
+```
 
-export const exampleImplementation: string = `import { readFile } from "node:fs/promises";
+Bu içeriği sayfaya yüklediğimizi varsayalım. Ardından içindekiler tablosunu aşağıdaki şekilde oluşturabiliriz:
+
+```typescript
+import { readFile } from "node:fs/promises";
+
 import { generateToc } from "./toc-generator.ts";
 
 const tarif = await readFile("./pizza-recipe.md", "utf-8");
 
-const icindekiler = generateToc(tarif);`;
+const icindekiler = generateToc(tarif);
+```
 
-export const exampleOutput: string = `[
+Oluşturduğumuz `icindekiler` değişkeni aşağıdaki veriyi içerecektir:
+
+```json {expandable:true,initialExpanded:false}
+[
   {
     "text": "The Perfect Homemade Pizza",
     "level": 1,
@@ -169,12 +192,12 @@ export const exampleOutput: string = `[
       {
         "text": "Introduction",
         "level": 2,
-        "children": []
+        "children": [],
       },
       {
         "text": "Ingredients",
         "level": 2,
-        "children": []
+        "children": [],
       },
       {
         "text": "Preparation",
@@ -183,19 +206,19 @@ export const exampleOutput: string = `[
           {
             "text": "Preparing the Dough",
             "level": 3,
-            "children": []
+            "children": [],
           },
           {
             "text": "Making the Sauce",
             "level": 3,
-            "children": []
+            "children": [],
           },
           {
             "text": "Preparing the Toppings",
             "level": 3,
-            "children": []
-          }
-        ]
+            "children": [],
+          },
+        ],
       },
       {
         "text": "Cooking Instructions",
@@ -204,14 +227,14 @@ export const exampleOutput: string = `[
           {
             "text": "Checking the Crust",
             "level": 3,
-            "children": []
-          }
-        ]
+            "children": [],
+          },
+        ],
       },
       {
         "text": "Serving Suggestions",
         "level": 2,
-        "children": []
+        "children": [],
       },
       {
         "text": "Tips and Tricks",
@@ -220,10 +243,11 @@ export const exampleOutput: string = `[
           {
             "text": "Storage and Reheating",
             "level": 3,
-            "children": []
-          }
-        ]
-      }
-    ]
-  }
-]`;
+            "children": [],
+          },
+        ],
+      },
+    ],
+  },
+];
+```

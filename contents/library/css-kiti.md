@@ -1,15 +1,14 @@
-import type { ICodeMeta } from "@/types";
+---
+title: CSS Kiti
+description: Form, tablo, buton, kutu ve tipografi stillerini bir araya getiren kapsamlı bir CSS kiti
+type: Arayüz Bileşeni
+stack:
+  - CSS
+lastUpdatedAt: 2026-17-12
+---
 
-export const codeMeta: ICodeMeta = {
-  title: "CSS Kiti",
-  description:
-    "Form, tablo, buton, kutu ve tipografi stillerini bir araya getiren kapsamlı bir CSS kiti",
-  type: "Arayüz Bileşeni",
-  stack: ["CSS"],
-  lastUpdatedAt: new Date("14-12-2026"),
-};
-
-export const code: string = `@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+```css {header:{title:"kit.css"},expandable:true,initialWrapped:true}
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap");
 
 :root {
   /* Typography */
@@ -784,9 +783,23 @@ input[type="submit"].icon {
   background-color: var(--container-info-background);
   border: solid 1px var(--container-info-border);
   border-left: solid 4px var(--container-info-border);
-}`;
+}
+```
 
-export const exampleTypography: string = `@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+## Genel Bakış
+
+Bu CSS kiti, projelerinizde tutarlı bir tasarım dili oluşturmanızı ve temel HTML elementlerini kolayca stillendirmenizi sağlar. Kitin yapısının değişkenler üzerine kurulu olmasından dolayı istenildiği şekilde özelleştirilmesi mümkündür. Ayrıca kolayca kullanılabilen açık ve koyu tema desteği sunar.
+
+Herhangi bir CSS framework'üne bağımlı olmayan bu kit; tipografi, tablolar, formlar, butonlar ve kutu (container) elementleri gibi sık kullanılan alanları kapsar.
+
+### Yazı Tipleri
+
+Kit, varsayılan olarak sans-serif yazı tipi için `Inter`, serif yazı tipi için `PT Serif` ve monospace yazı tipi için `JetBrains Mono` kullanır. Bu yazı tipleri Google Fonts üzerinden import edilir.
+
+Farklı yazı tipleri kullanmak isterseniz, kitin en üstünde bulunan import satırını ve ilgili CSS değişkenlerini değiştirerek yazı tiplerini kolayca özelleştirebilirsiniz:
+
+```css {highlightLines:[{start:0,end:0},{start:4,end:6}],expandable:false,initialWrapped:true}
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap");
 
 :root {
   /* Typography */
@@ -795,13 +808,32 @@ export const exampleTypography: string = `@import url("https://fonts.googleapis.
   --font-mono: "JetBrains Mono";
 
   /* Kodun devamı... */
-}`;
+}
+```
 
-export const exampleColor: string = `:root body.light {
+### Açık ve Koyu Tema
+
+Her tema, elementlerde kullanılan renk değişkenlerini kendi sınıfının altında tanımlamaktadır. Böylece elementlerin stillerini tekrar yazmaya gerek kalmadan yalnızca ilgili değişkenlerin değerleri değiştirilerek temalar arasında geçiş yapılabilir.
+
+Tema geçişi için, body elementine eklenen `dark` ve `light` sınıfları kullanılır. Sadece bu sınıfın değiştirilmesi, temalar arası geçiş için yeterlidir.
+
+Buna ek olarak her iki tema da `color-scheme` özelliğini kullanır. Bu özellik, tarayıcının form kontrolleri gibi bazı arayüz elementlerini ilgili temaya uygun şekilde (koyu veya açık olarak) görüntülemesine yardımcı olur.
+
+```css {highlightLines:[{start:1,end:1},{start:5,end:5}],expandable:false,initialWrapped:true}
+:root body.light {
   color-scheme: light;
   /* Açık Temada Kullanılan Renkler */
 }
 :root body.dark {
   color-scheme: dark;
   /* Koyu Temada Kullanılan Renkler */
-}`;
+}
+```
+
+### Ana Renk Paleti
+
+Her iki temada da 17 adet gri tonundan oluşan temel bir renk paleti bulunur. Bu tonlar metinlerden arka planlara, kenarlıklardan form elementlerine kadar farklı alanlarda kullanılmaktadır.
+
+Açık temanın gri tonları beyaza yakın açık renklerden başlayarak koyu griye kadar uzanır. Koyu temada ise palet biraz daha koyu gri tonlarından başlar ve çok daha koyu, siyaha yakın tonlara kadar ilerler.
+
+Bunların yanında tipografi, tablolar, formlar, butonlar ve kutu elementleri için ayrı renk değişkenleri de bulunmaktadır. Bu renkler; metin, arka plan, kenarlık, hover, focus ve active gibi farklı durumları kapsamaktadır.

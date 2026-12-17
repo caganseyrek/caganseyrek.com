@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { LibraryClient } from "@/components/pages/library-client";
 
-import { loadCodeList } from "@/utils/loader";
+import { loadCodeList } from "@/lib/loader";
 
 export const metadata: Metadata = {
   title: "Kütüphane",

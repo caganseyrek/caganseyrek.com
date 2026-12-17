@@ -67,3 +67,16 @@ export interface IListedArticle extends IArticleMeta {
 export interface IListedCode extends ICodeMeta {
   slug: string;
 }
+
+// Table of Contents
+
+export interface IHeading {
+  level: number;
+  text: string;
+}
+
+export interface IHeadingNode extends IHeading {
+  children: IHeadingNode[];
+}
+
+export type TTableOfContents = IHeadingNode[];

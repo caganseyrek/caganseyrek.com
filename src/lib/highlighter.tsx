@@ -22,7 +22,18 @@ const languages = {
   tsx: () => import("shiki/langs/tsx.mjs"),
 };
 
-export type THighlightLanguages = keyof typeof languages;
+export type THighlightLanguages = keyof typeof languages | "text";
+
+export const supportedLanguages = [
+  "css",
+  "html",
+  "javascript",
+  "json",
+  "markdown",
+  "typescript",
+  "tsx",
+  "text",
+] as const;
 
 let highlighter: Promise<HighlighterCore> | undefined;
 
@@ -36,9 +47,9 @@ async function getHighlighter(): Promise<HighlighterCore> {
   return highlighter;
 }
 
-function getLanguage(language: string): THighlightLanguages | "ansi" | null {
+function getLanguage(language: string): THighlightLanguages | "text" | null {
   const name = language.toLowerCase();
-  if (name === "ansi") {
+  if (name === "text") {
     return name;
   }
   return name as THighlightLanguages;
@@ -55,7 +66,7 @@ async function loadHighlighter(language: string) {
 
   const shiki = await getHighlighter();
 
-  if (lang !== "ansi" && !shiki.getLoadedLanguages().includes(lang)) {
+  if (lang !== "text" && !shiki.getLoadedLanguages().includes(lang)) {
     await shiki.loadLanguage(languages[lang]);
   }
 
@@ -75,7 +86,7 @@ async function loadHighlighter(language: string) {
       // ANSI has no grammar state, so each line is tokenized on its own and
       // gets the same colors whether it arrives in one piece or streams.
       const tokens =
-        lang === "ansi" ? code.split("\n").flatMap((line) => tokenize(line)) : tokenize(code);
+        lang === "text" ? code.split("\n").flatMap((line) => tokenize(line)) : tokenize(code);
 
       return {
         lines: tokens.map((line) =>
