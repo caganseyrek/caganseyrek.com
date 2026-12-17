@@ -5,11 +5,10 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { SiGithub } from "react-icons/si";
 
 import { FlexBox } from "@/components/ui/flexbox";
+import { Link } from "@/components/ui/link";
 import { Separator } from "@/components/ui/separator";
 
 import { DisplayContainer } from "@/components/partials/display-container";
-
-import { Link } from "@/components/link";
 
 import { paths } from "@/data/menu";
 import { metadata } from "@/data/metadata";
