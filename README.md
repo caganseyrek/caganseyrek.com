@@ -1,5 +1,7 @@
-# Selam 👋, Ben Çağan!
+# caganseyrek.com
 
-Bilgisayar mühendisi ve full-stack yazılım geliştiricisiyim. Ölçeklenebilir yazılım sistemleri geliştiriyor ve açık kaynak projeler üretiyorum.
+![Netlify](https://img.shields.io/netlify/8ac2357b-6df9-4a92-ad60-c169eb0e717c?logo=netlify&logoColor=white)
 
-[![Static Badge](https://img.shields.io/badge/caganseyrek.com-orange?style=for-the-badge)](https://caganseyrek.com/) [![Static Badge](https://img.shields.io/badge/LinkedIn-blue?style=for-the-badge)](https://www.linkedin.com/in/caganseyrek/)
+## License
+
+This project is open-source and licensed under [MIT License](https://github.com/caganseyrek/caganseyrek.com/blob/main/LICENSE).
