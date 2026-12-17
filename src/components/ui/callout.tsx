@@ -3,9 +3,9 @@ import { cn } from "cn";
 
 import { FlexBox } from "@/components/ui/flexbox";
 
-import type { IWrapper } from "@/types";
+import type { TCallout } from "@/schemas/callout-types";
 
-import type { TCallout } from "@/schema/callout-types";
+import type { IWrapper } from "@/types";
 
 const calloutVariants = cva<{ variant: Record<TCallout, string> }>(
   "bg-container gap-3 rounded-xl border border-l-6 p-3",

@@ -3,7 +3,7 @@ import { visit } from "unist-util-visit";
 
 import { supportedLanguages } from "@/lib/highlighter";
 
-import { codeBlockOptionsSchema } from "@/schema/code-block-props";
+import { codeBlockOptionsSchema } from "@/schemas/code-block-props";
 
 export function remarkCodeBlock() {
   return (tree: any) => {

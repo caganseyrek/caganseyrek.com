@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
 
 import { FlexBox } from "@/components/ui/flexbox";
-
-import { Link } from "@/components/link";
+import { Link } from "@/components/ui/link";
 
 import { paths } from "@/data/menu";
 

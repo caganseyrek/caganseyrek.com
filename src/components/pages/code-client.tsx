@@ -3,10 +3,11 @@
 import { ArrowLeftIcon } from "lucide-react";
 
 import { FlexBox } from "@/components/ui/flexbox";
+import { Link } from "@/components/ui/link";
 
-import { Link } from "@/components/link";
-import { Markdown } from "@/components/markdown";
 import { PageTitle } from "@/components/partials/page-title";
+
+import { Markdown } from "@/components/markdown";
 
 import { paths } from "@/data/menu";
 

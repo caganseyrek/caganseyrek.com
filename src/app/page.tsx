@@ -7,8 +7,9 @@ import { SiGithub } from "react-icons/si";
 import { FlexBox } from "@/components/ui/flexbox";
 import { Separator } from "@/components/ui/separator";
 
-import { Link } from "@/components/link";
 import { DisplayContainer } from "@/components/partials/display-container";
+
+import { Link } from "@/components/link";
 
 import { paths } from "@/data/menu";
 import { metadata } from "@/data/metadata";

@@ -8,16 +8,18 @@ import type { Components } from "react-markdown";
 import { default as remarkDirective } from "remark-directive";
 import { default as remarkGfm } from "remark-gfm";
 
-import { Callout, type ICalloutProps } from "@/components/callout";
+import { Callout, type ICalloutProps } from "@/components/ui/callout";
+import { Link } from "@/components/ui/link";
+
 import { CodeBlock } from "@/components/code-block";
-import { Link } from "@/components/link";
 
 import { THighlightLanguages } from "@/lib/highlighter";
 import { isExternalLink } from "@/lib/link-utils";
 
 import { remarkCallout } from "@/plugins/remark-callout";
 import { remarkCodeBlock } from "@/plugins/remark-code-block";
-import { TCodeBlockOptions } from "@/schema/code-block-props";
+
+import type { TCodeBlockOptions } from "@/schemas/code-block-props";
 
 interface ICustomComponents {
   callout: ComponentType<ICalloutProps>;

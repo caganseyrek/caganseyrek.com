@@ -3,8 +3,7 @@
 import { cn } from "cn";
 
 import type { TButtonVariants } from "@/components/ui/button";
-
-import { Link } from "@/components/link";
+import { Link } from "@/components/ui/link";
 
 import { menuItems, paths } from "@/data/menu";
 

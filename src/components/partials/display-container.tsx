@@ -1,7 +1,6 @@
 import { FlexBox } from "@/components/ui/flexbox";
+import { Link, type TLinkDestinationProps } from "@/components/ui/link";
 import { Separator } from "@/components/ui/separator";
-
-import { Link, type TLinkDestinationProps } from "@/components/link";
 
 import { TIcon } from "@/types";
 

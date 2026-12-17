@@ -11,10 +11,10 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 import { Button } from "@/components/ui/button";
 import { FlexBox } from "@/components/ui/flexbox";
+import { Link } from "@/components/ui/link";
 import { Separator } from "@/components/ui/separator";
 
 import { HeaderMenuItems } from "@/components/header-menu-items";
-import { Link } from "@/components/link";
 
 import { paths } from "@/data/menu";
 import { metadata } from "@/data/metadata";

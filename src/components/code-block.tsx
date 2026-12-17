@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 
 import { type THighlightLanguages, useHighlighter } from "@/lib/highlighter";
 
-import type { TCodeBlockOptions } from "@/schema/code-block-props";
+import type { TCodeBlockOptions } from "@/schemas/code-block-props";
 
 export interface ICodeBlockProps {
   code: string;

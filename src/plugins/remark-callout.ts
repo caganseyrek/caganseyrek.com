@@ -1,6 +1,6 @@
 import { visit } from "unist-util-visit";
 
-import { calloutTypeSchema } from "@/schema/callout-types";
+import { calloutTypeSchema } from "@/schemas/callout-types";
 
 export function remarkCallout() {
   return (tree: any) => {
