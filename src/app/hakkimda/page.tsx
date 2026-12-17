@@ -1,7 +1,7 @@
 import { FlexBox } from "@/components/ui/flexbox";
 import { Separator } from "@/components/ui/separator";
 
-import { PageTitle } from "@/components/pages/partials/page-title";
+import { PageTitle } from "@/components/partials/page-title";
 
 import { stack } from "@/data/stack";
 

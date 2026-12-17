@@ -7,7 +7,7 @@ import { GalaxyIcon, GhostIcon } from "lucide-react";
 
 import { FlexBox } from "@/components/ui/flexbox";
 
-import { SearchBar } from "@/components/pages/partials/search-bar";
+import { SearchBar } from "@/components/partials/search-bar";
 
 interface IDisplayGridProps<TItem> {
   data: TItem[];

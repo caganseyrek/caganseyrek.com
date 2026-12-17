@@ -1,16 +1,23 @@
+"use client";
+
 import type { ComponentProps, ComponentType } from "react";
 
 import { cn } from "cn";
+import { default as ReactMarkdown } from "react-markdown";
 import type { Components } from "react-markdown";
+import { default as remarkDirective } from "remark-directive";
+import { default as remarkGfm } from "remark-gfm";
 
+import { Callout, type ICalloutProps } from "@/components/callout";
+import { CodeBlock } from "@/components/code-block";
 import { Link } from "@/components/link";
-import { Callout, type ICalloutProps } from "@/components/partials/callout";
-import { CodeBlock } from "@/components/partials/code-block";
 
-import type { THighlightLanguages } from "@/lib/highlighter";
+import { THighlightLanguages } from "@/lib/highlighter";
 import { isExternalLink } from "@/lib/link-utils";
 
-import type { TCodeBlockOptions } from "@/schema/code-block-props";
+import { remarkCallout } from "@/plugins/remark-callout";
+import { remarkCodeBlock } from "@/plugins/remark-code-block";
+import { TCodeBlockOptions } from "@/schema/code-block-props";
 
 interface ICustomComponents {
   callout: ComponentType<ICalloutProps>;
@@ -123,3 +130,17 @@ export const customComponents: Components & ICustomComponents = {
     </Callout>
   ),
 };
+
+interface IMarkdownProps {
+  content: string;
+}
+
+export function Markdown({ content }: IMarkdownProps) {
+  return (
+    <ReactMarkdown
+      remarkPlugins={[remarkGfm, remarkDirective, remarkCallout, remarkCodeBlock]}
+      components={customComponents}>
+      {content}
+    </ReactMarkdown>
+  );
+}

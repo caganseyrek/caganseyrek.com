@@ -4,10 +4,9 @@ import { ArrowLeftIcon } from "lucide-react";
 
 import { FlexBox } from "@/components/ui/flexbox";
 
-import { PageTitle } from "@/components/pages/partials/page-title";
-
 import { Link } from "@/components/link";
-import { Markdown } from "@/components/md/markdown";
+import { Markdown } from "@/components/markdown";
+import { PageTitle } from "@/components/partials/page-title";
 
 import { paths } from "@/data/menu";
 

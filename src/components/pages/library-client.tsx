@@ -2,9 +2,9 @@
 
 import { SearchCodeIcon } from "lucide-react";
 
-import { DisplayContainer } from "@/components/pages/partials/display-container";
-import { DisplayGrid } from "@/components/pages/partials/display-grid";
-import { PageTitle } from "@/components/pages/partials/page-title";
+import { DisplayContainer } from "@/components/partials/display-container";
+import { DisplayGrid } from "@/components/partials/display-grid";
+import { PageTitle } from "@/components/partials/page-title";
 
 import { paths } from "@/data/menu";
 
