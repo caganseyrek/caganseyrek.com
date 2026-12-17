@@ -78,16 +78,16 @@ export const projects: IProject[] = [
     ],
   },
   {
-    key: "caganseyrek.com",
-    title: "caganseyrek.com",
+    key: "caganseyrek",
+    title: "caganseyrek",
     description: "Kişisel web sitemin kaynak kodları (şu an bulunduğumuz yer)",
     isHighlighted: false,
     stack: ["TypeScript", "Next.js"],
     links: [
       {
-        key: "caganseyrek.com-repository",
+        key: "caganseyrek-repository",
         type: "repository",
-        url: "https://github.com/caganseyrek/caganseyrek.com",
+        url: "https://github.com/caganseyrek/caganseyre",
       },
     ],
   },
