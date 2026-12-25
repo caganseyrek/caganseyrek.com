@@ -1,14 +1,13 @@
 import { cn } from "cn";
-import { ExternalLink, GlobeIcon } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { default as Image } from "next/image";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { SiGithub } from "react-icons/si";
 
 import { FlexBox } from "@/components/ui/flexbox";
 import { Link } from "@/components/ui/link";
 import { Separator } from "@/components/ui/separator";
 
-import { DisplayContainer } from "@/components/partials/display-container";
+import { ProjectDisplay } from "@/components/partials/project-display";
 
 import { paths } from "@/data/menu";
 import { metadata } from "@/data/metadata";
@@ -25,7 +24,7 @@ export default function HomePage() {
             Selam, Ben Çağan!
           </h1>
 
-          <div className="max-[650px]:text-center">
+          <div className="text-[0.925rem] max-[650px]:text-center">
             <p className="max-[450px]:mb-2">
               Bilgisayar mühendisi ve full-stack yazılım geliştiricisiyim.
             </p>
@@ -68,7 +67,7 @@ export default function HomePage() {
         </div>
       </FlexBox>
 
-      <Separator decorative className="block" />
+      <Separator />
 
       <FlexBox align="top_left" className="flex-wrap gap-3">
         <FlexBox className="space-between gap-2">
@@ -89,17 +88,7 @@ export default function HomePage() {
           {projects
             .filter((project) => project.isHighlighted)
             .map((project) => (
-              <DisplayContainer
-                key={project.key}
-                title={project.title}
-                description={project.description}
-                links={project.links.map((link) => ({
-                  key: link.key,
-                  icon: link.type === "repository" ? SiGithub : GlobeIcon,
-                  label: link.type === "repository" ? "Kaynak" : "Website",
-                  destination: { type: "external", url: link.url },
-                }))}
-              />
+              <ProjectDisplay key={project.key} project={project} />
             ))}
         </div>
       </FlexBox>

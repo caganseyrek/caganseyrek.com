@@ -1,6 +1,6 @@
 {
   "name": "caganseyrek.com",
-  "version": "7.6.0",
+  "version": "8.0.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -20,15 +20,15 @@
     "format": "prettier --write .",
     "prepare": "husky"
   },
-  "packageManager": "pnpm@12.29.0",
+  "packageManager": "pnpm@12.30.1",
   "dependencies": {
+    "@base-ui/react": "^1.10.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "gray-matter": "^4.0.3",
     "json5": "^2.2.3",
-    "lucide-react": "^1.93.0",
+    "lucide-react": "^1.94.0",
     "next": "16.4.6",
-    "radix-ui": "^1.8.4",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-icons": "^5.7.0",
@@ -40,6 +40,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@shikijs/rehype": "^4.8.2",
     "@tailwindcss/turbopack": "4.3.3",
     "@trivago/prettier-plugin-sort-imports": "^6.1.2",
     "@types/node": "^20.19.43",

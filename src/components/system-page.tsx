@@ -1,11 +1,11 @@
-import type { ReactNode } from "react";
+import type { ReactElement } from "react";
 
 import { FlexBox } from "@/components/ui/flexbox";
 import { Link } from "@/components/ui/link";
 
 import { paths } from "@/data/menu";
 
-type TSystemPageProps = { icon: ReactNode } & (
+type TSystemPageProps = { icon: ReactElement } & (
   | {
       type: "error" | "not_found";
       content: {

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ComponentPropsWithoutRef, ElementType, ReactNode } from "react";
 
 import type { LucideIcon } from "lucide-react";
 import type { IconType } from "react-icons";
@@ -7,9 +7,18 @@ import type { IconType } from "react-icons";
 
 export type TIcon = LucideIcon | IconType;
 
-export interface IWrapper {
+export interface IWrapperProps {
   children?: ReactNode;
   className?: string;
+}
+
+export type TAsComponentProps<T extends ElementType, TProps = object> = TProps & {
+  as?: T;
+} & Omit<ComponentPropsWithoutRef<T>, keyof TProps | "as">;
+
+export interface IGroup<TItem> {
+  title: string;
+  items: TItem[];
 }
 
 // Values
@@ -37,35 +46,22 @@ export type TTechStack =
   | "PostgreSQL"
   | "SQL Server";
 
-export type TCodeType = "Arayüz Bileşeni" | "Yardımcı Kod" | "Yapılandırma";
-
-// Resources (Articles and Codes)
+// Articles
 
 export interface IArticleMeta {
   title: string;
-  description: string;
+  tags: TTechStack[];
   lastUpdatedAt: Date;
   publishedAt: Date;
-  author: {
-    fullName: string;
-    profilePicture: string;
-  };
-}
-
-export interface ICodeMeta {
-  title: string;
-  description: string;
-  lastUpdatedAt: Date;
-  type: TCodeType;
-  stack: TTechStack[];
 }
 
 export interface IListedArticle extends IArticleMeta {
   slug: string;
 }
 
-export interface IListedCode extends ICodeMeta {
-  slug: string;
+export interface IArticleContent {
+  meta: IArticleMeta;
+  content: string;
 }
 
 // Table of Contents

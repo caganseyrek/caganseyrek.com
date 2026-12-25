@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 
-import { ArticlesClient } from "@/components/pages/articles-client";
+import { ArticlesPageClient } from "@/components/pages/articles-page-client";
+
+import { loadArticleList } from "@/lib/loader";
 
 export const metadata: Metadata = {
   title: "Yazılar",
 };
 
 export default async function ArticlesPage() {
-  return <ArticlesClient articles={[]} />;
+  const articleGroups = await loadArticleList();
+
+  return <ArticlesPageClient articleGroups={articleGroups} />;
 }

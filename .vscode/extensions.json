@@ -3,7 +3,6 @@
     "christian-kohler.npm-intellisense",
     "bradlc.vscode-tailwindcss",
     "editorconfig.editorconfig",
-    "esbenp.prettier-vscode",
-    "dsznajder.es7-react-js-snippets"
+    "esbenp.prettier-vscode"
   ]
 }

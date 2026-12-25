@@ -1,22 +1,19 @@
-import type { ComponentProps } from "react";
-
+import { Separator as SeparatorComponent } from "@base-ui/react/separator";
 import { cn } from "cn";
-import { Root } from "radix-ui/separator";
 
 export function Separator({
   className,
   orientation = "horizontal",
-  decorative = true,
   ...props
-}: ComponentProps<typeof Root>) {
+}: SeparatorComponent.Props) {
   return (
-    <Root
-      data-slot="separator"
-      decorative={decorative}
+    <SeparatorComponent
+      data-orientation={orientation}
       orientation={orientation}
       className={cn(
         "bg-border shrink-0 rounded-lg",
-        orientation === "horizontal" ? "h-px w-full" : "h-full w-px",
+        "data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full",
+        "data-[orientation=vertical]:w-px data-[orientation=vertical]:self-stretch",
         className,
       )}
       {...props}

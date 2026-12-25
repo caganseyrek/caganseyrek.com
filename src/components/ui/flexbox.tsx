@@ -1,12 +1,11 @@
 import type { ElementType } from "react";
 
 import { cn } from "cn";
-import { Root } from "radix-ui/slot";
 
-import type { IWrapper } from "@/types";
+import type { TAsComponentProps } from "@/types";
 
 type TDirection = "row" | "reversed_row" | "column" | "reversed_column";
-type TAlign =
+type TAlignment =
   | "top_left"
   | "top_center"
   | "top_right"
@@ -16,12 +15,6 @@ type TAlign =
   | "bottom_left"
   | "bottom_center"
   | "bottom_right";
-
-interface IFlexBoxProps extends IWrapper {
-  direction?: TDirection;
-  align?: TAlign;
-  as?: ElementType | "child";
-}
 
 const alignmentMap = {
   row: {
@@ -55,22 +48,31 @@ const directionMap = {
   reversed_column: "flex-col-reverse",
 } as const;
 
-export function FlexBox({
-  children,
-  className,
+type TFlexBoxProps<TElement extends ElementType = "div"> = TAsComponentProps<
+  TElement,
+  { inline?: boolean; direction?: TDirection; align?: TAlignment }
+>;
+
+export function FlexBox<T extends ElementType = "div">({
+  as,
+  inline = false,
   align = "top_left",
   direction = "row",
-  as = "div",
-}: IFlexBoxProps) {
-  const Component = as === "child" ? Root : as;
+  className,
+  children,
+  ...props
+}: TFlexBoxProps<T>) {
+  const Component = as ?? "div";
   return (
     <Component
       className={cn(
-        "flex w-full gap-1.5",
+        "w-full gap-1.5",
+        inline ? "inline-flex" : "flex",
         directionMap[direction],
         direction.includes("row") ? alignmentMap.row[align] : alignmentMap.column[align],
         className,
-      )}>
+      )}
+      {...props}>
       {children}
     </Component>
   );

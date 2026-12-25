@@ -7,16 +7,22 @@ import { default as NextLink } from "next/link";
 import { buttonVariants, type TButtonVariants } from "@/components/ui/button";
 
 export const linkVariants = cva(
-  "inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors",
+  [
+    "inline-flex items-center justify-center gap-1.5",
+    "whitespace-nowrap outline-none select-none transition-colors",
+    "focus-visible:border-ring! focus-visible:ring-3 focus-visible:ring-ring/50",
+    "disabled:opacity-50 disabled:cursor-not-allowed",
+  ],
   {
     variants: {
       variant: {
-        default: "text-foreground-darker hover:text-foreground",
-        primary: "text-primary! hover:text-primary-lighter!",
+        default: "text-foreground-muted hover:text-foreground",
+        primary: "text-primary! hover:text-primary-hover!",
+        primaryOnHover: "text-foreground-muted hover:text-primary!",
       },
       underline: {
-        true: "underline decoration-transparent hover:decoration-primary-lighter",
-        false: "",
+        true: "underline decoration-transparent hover:decoration-primary-hover",
+        false: null,
       },
     },
     defaultVariants: {
@@ -36,13 +42,13 @@ interface ILinkProps
 }
 
 export function Link(props: ILinkProps) {
-  const { destination: dest, className, asButton, variant, underline, ...nextLinkProps } = props;
+  const { destination: link, className, asButton, variant, underline, ...nextLinkProps } = props;
 
   return (
     <NextLink
       {...nextLinkProps}
-      {...(dest.type === "external" && { target: "_blank", rel: "noopener noreferrer nofollow" })}
-      href={dest.type === "internal" ? dest.path : dest.url}
+      {...(link.type === "external" && { target: "_blank", rel: "noopener noreferrer nofollow" })}
+      href={link.type === "internal" ? link.path : link.url}
       className={cn(
         asButton
           ? buttonVariants(typeof asButton !== "boolean" ? asButton : undefined)

@@ -31,6 +31,20 @@ export const projects: IProject[] = [
     ],
   },
   {
+    key: "caganseyrek.com",
+    title: "caganseyrek.com",
+    description: "Kişisel web sitemin kaynak kodları (şu an bulunduğumuz yer)",
+    isHighlighted: false,
+    stack: ["TypeScript", "Next.js"],
+    links: [
+      {
+        key: "caganseyrek.com-repository",
+        type: "repository",
+        url: "https://github.com/caganseyrek/caganseyrek.com",
+      },
+    ],
+  },
+  {
     key: "atlas",
     title: "Atlas",
     description: "İzmir'deki önemli, tarihi ve kültürel yerleri gösteren interaktif harita",
@@ -50,20 +64,6 @@ export const projects: IProject[] = [
     ],
   },
   {
-    key: "johnson",
-    title: "Johnson",
-    description: "Sunucu grubu yönetimi için discovery ve proxy servisi",
-    isHighlighted: true,
-    stack: ["C#", ".NET Core", "RabbitMQ", "Redis"],
-    links: [
-      {
-        key: "johnson-repository",
-        type: "repository",
-        url: "https://github.com/caganseyrek/Johnson",
-      },
-    ],
-  },
-  {
     key: "flightcoordinator",
     title: "FlightCoordinator",
     description: "Mezuniyet projesi olarak geliştirilen otomatik uçuş yönetim uygulaması",
@@ -78,16 +78,16 @@ export const projects: IProject[] = [
     ],
   },
   {
-    key: "caganseyrek.com",
-    title: "caganseyrek.com",
-    description: "Kişisel web sitemin kaynak kodları (şu an bulunduğumuz yer)",
-    isHighlighted: false,
-    stack: ["TypeScript", "Next.js"],
+    key: "johnson",
+    title: "Johnson",
+    description: "Sunucu grubu yönetimi için discovery ve proxy servisi",
+    isHighlighted: true,
+    stack: ["C#", ".NET Core", "RabbitMQ", "Redis"],
     links: [
       {
-        key: "caganseyrek.com-repository",
+        key: "johnson-repository",
         type: "repository",
-        url: "https://github.com/caganseyrek/caganseyrek.com",
+        url: "https://github.com/caganseyrek/Johnson",
       },
     ],
   },

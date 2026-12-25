@@ -1,9 +1,20 @@
+import type { ComponentProps } from "react";
+
 import { cn } from "cn";
 
-import type { IWrapper } from "@/types";
-
-export function Label({ className, children }: IWrapper) {
+export function Label({ className, ...props }: ComponentProps<"label">) {
   return (
-    <span className={cn("bg-border rounded-md px-1.5 py-1 text-xs", className)}>{children}</span>
+    // oxlint-disable-next-line jsx-a11y/label-has-associated-control
+    <label
+      className={cn(
+        "flex items-center gap-2 text-sm leading-none font-medium select-none",
+        "peer-disabled:cursor-not-allowed",
+        "peer-disabled:opacity-50",
+        "group-data-[disabled=true]:pointer-events-none",
+        "group-data-[disabled=true]:opacity-50",
+        className,
+      )}
+      {...props}
+    />
   );
 }

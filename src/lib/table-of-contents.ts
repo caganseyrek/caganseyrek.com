@@ -4,7 +4,7 @@ import type { IHeading, IHeadingNode, TTableOfContents } from "@/types";
  * Extracts the headings from the markdown file, and builds a table of contents tree from them.
  *
  * @param mdContent Unparsed file content, in Markdown format.
- * @returns \`TTableOfContents\` Table of contents tree built by the generator.
+ * @returns `TTableOfContents` Table of contents tree built by the generator.
  */
 export function generateToc(mdContent: string): TTableOfContents {
   const contentLines: string[] = mdContent.split("\n");

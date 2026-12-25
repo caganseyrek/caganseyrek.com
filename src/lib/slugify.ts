@@ -1,3 +1,5 @@
+import { TR_LOCALE } from "@/data/constants";
+
 const TURKISH_CHAR_MAP: Record<string, string> = {
   ç: "c",
   ğ: "g",
@@ -17,7 +19,7 @@ export function slugify(value: string): string {
   return (
     value
       // Converts uppercase characters to lowercase using Turkish locale rules.
-      .toLocaleLowerCase("tr-TR")
+      .toLocaleLowerCase(TR_LOCALE)
 
       // Replaces Turkish-specific characters with their ASCII equivalents.
       .replace(/[çğıöşü]/g, (char) => TURKISH_CHAR_MAP[char]!)

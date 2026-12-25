@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { loadCodeList } from "@/lib/loader";
+import { loadArticleList } from "@/lib/loader";
 
 import { paths } from "@/data/menu";
 import { metadata } from "@/data/metadata";
@@ -12,19 +12,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: path === "/" ? 1 : 0.8,
   }));
 
-  // const articles = await loadArticleList();
-  // const mappedArticles: MetadataRoute.Sitemap = articles.map((article) => ({
-  //   url: `${metadata.urls.site}${paths.articles}/${article.slug}`,
-  //   changeFrequency: "yearly",
-  //   priority: 0.8,
-  // }));
-
-  const codes = await loadCodeList();
-  const mappedCodes: MetadataRoute.Sitemap = codes.map((code) => ({
-    url: `${metadata.urls.site}${paths.library}/${code.slug}`,
-    changeFrequency: "yearly",
-    priority: 0.8,
+  const articles = await loadArticleList();
+  const mappedArticles: MetadataRoute.Sitemap = articles.map((article) => ({
+    url: `${metadata.urls.site}${paths.articles}/${article.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.7,
   }));
 
-  return [...mappedPaths, ...mappedCodes];
+  return [...mappedPaths, ...mappedArticles];
 }

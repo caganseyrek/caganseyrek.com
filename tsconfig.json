@@ -6,7 +6,6 @@
     "skipLibCheck": true,
     "strict": true,
     "noEmit": true,
-    "esModuleInterop": true,
     "module": "esnext",
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
@@ -24,8 +23,15 @@
     "removeComments": false,
     "noUnusedLocals": true,
     "forceConsistentCasingInFileNames": true,
-    "plugins": [{ "name": "next" }],
-    "paths": { "@/*": ["./src/*"] }
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    "esModuleInterop": true
   },
   "include": [
     "next-env.d.ts",
@@ -37,5 +43,7 @@
     "**/*.mts"
   ],
   "exclude": ["node_modules"],
-  "mdx": { "checkMdx": true }
+  "mdx": {
+    "checkMdx": true
+  }
 }

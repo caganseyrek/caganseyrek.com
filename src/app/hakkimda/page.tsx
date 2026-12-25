@@ -3,7 +3,7 @@ import { Separator } from "@/components/ui/separator";
 
 import { PageTitle } from "@/components/partials/page-title";
 
-import { stack } from "@/data/stack";
+import { techstack } from "@/data/techstack";
 
 export default function AboutMePage() {
   return (
@@ -29,10 +29,10 @@ export default function AboutMePage() {
         </p>
       </FlexBox>
 
-      <Separator decorative className="block" />
+      <Separator />
 
       <FlexBox direction="column" className="gap-3 max-[500px]:gap-4.5">
-        {stack.map((group) => (
+        {techstack.map((group) => (
           <FlexBox
             key={group.name}
             align="middle_left"
